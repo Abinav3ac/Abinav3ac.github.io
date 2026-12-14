@@ -1,10 +1,11 @@
-import { Code2, Fingerprint, Layers3, Network, Radio, ShieldCheck, Terminal } from "lucide-react";
+import { Code2, Crosshair, Cpu, Fingerprint, Layers3, Network, Radio, ShieldCheck, Terminal, Wrench } from "lucide-react";
 
 export const navigation = [
   ["about", "About"],
   ["experience", "Experience"],
   ["projects", "Projects"],
   ["hellhound", "Hellhound"],
+  ["skills", "Skills"],
   ["credentials", "Credentials"],
   ["contact", "Contact"],
 ];
@@ -231,4 +232,115 @@ export const toolGroups = [
 ];
 
 export const projectFilters = ["All", "Agents", "Tools & Labs", "Applications"];
+
+export const skillCategories = [
+  {
+    number: "01",
+    title: "Application & Web Security",
+    icon: ShieldCheck,
+    skills: [
+      "OWASP Top 10",
+      "SQL Injection",
+      "Cross-Site Scripting (XSS)",
+      "Cross-Site Request Forgery (CSRF)",
+      "Server-Side Request Forgery (SSRF)",
+      "Lightweight Directory Access Protocol (LDAP)",
+      "Authentication Testing",
+      "API Security",
+    ],
+  },
+  {
+    number: "02",
+    title: "Penetration Testing & Vulnerability Assessment",
+    icon: Crosshair,
+    skills: [
+      "Vulnerability Assessment and Penetration Testing (VAPT)",
+      "Web Application Penetration Testing",
+      "Network Penetration Testing",
+      "Reconnaissance",
+      "Attack Surface Analysis",
+      "Vulnerability Discovery",
+      "Exploit Validation",
+      "Security Auditing",
+      "Technical Reporting",
+    ],
+  },
+  {
+    number: "03",
+    title: "Security Automation & AI / LLM",
+    icon: Cpu,
+    skills: [
+      "Python Security Automation",
+      "LLM Integration",
+      "AI-Based Security Agents",
+      "Multi-Agent Systems",
+      "Automated Reconnaissance",
+      "Vulnerability Detection",
+      "Rule-Based Decision Engines",
+      "Security Orchestration",
+    ],
+  },
+  {
+    number: "04",
+    title: "Network Security & Analysis",
+    icon: Network,
+    skills: [
+      "TCP/IP",
+      "DNS",
+      "HTTP/HTTPS",
+      "OSI Model",
+      "Subnetting",
+      "Routing",
+      "Network Address Translation (NAT)",
+      "Packet Analysis",
+      "Network Reconnaissance",
+      "DNS Tunneling Detection",
+    ],
+  },
+  {
+    number: "05",
+    title: "Hardware & IoT Security",
+    icon: Radio,
+    skills: [
+      "ESP32",
+      "ESP8266",
+      "LoRa Communication",
+      "RFID",
+      "Embedded Systems",
+      "Wireless Security",
+      "IoT Security",
+      "Bluetooth Security",
+    ],
+  },
+  {
+    number: "06",
+    title: "Programming & Development",
+    icon: Terminal,
+    skills: [
+      "Python",
+      "Bash Scripting",
+      "Linux",
+      "Git",
+      "GitHub",
+      "Docker",
+      "REST APIs",
+      "CLI Development",
+    ],
+  },
+  {
+    number: "07",
+    title: "Security Tools & Platforms",
+    icon: Wrench,
+    skills: [
+      "Burp Suite",
+      "Nmap",
+      "Wireshark",
+      "Metasploit",
+      "Nuclei",
+      "Dirsearch",
+      "PortSwigger Web Security Academy",
+      "Docker-Based Security Labs",
+    ],
+  },
+];
 

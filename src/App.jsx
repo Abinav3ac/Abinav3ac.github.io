@@ -21,10 +21,10 @@ import {
   X,
 } from "lucide-react";
 import gsap from "gsap";
-import { certifications, experiences, navigation, projectFilters, projects, toolGroups } from "./data/portfolio.js";
+import { certifications, experiences, navigation, projectFilters, projects, skillCategories } from "./data/portfolio.js";
 import SectionLabel from "./components/SectionLabel.jsx";
 import ExternalLinkIcon from "./components/ExternalLinkIcon.jsx";
-
+import SkillCategoryCard from "./components/SkillCategoryCard.jsx";
 
 
 function BrandMark() {
@@ -49,7 +49,7 @@ function BrandIdentity({ footer = false, onClick }) {
   );
 }
 
-const MR_ROBOT_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_#$%&@";
+const MR_ROBOT_GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
 function ScrambledText({ text, enabled = true, className = "" }) {
   const [display, setDisplay] = useState(text);
@@ -106,7 +106,7 @@ function MrRobotHeading({ first, second, className = "" }) {
         setActive(true);
         observer.disconnect();
       }
-    }, { threshold: 0.32 });
+    }, { threshold: 0.15 });
     observer.observe(heading);
     return () => observer.disconnect();
   }, []);
@@ -124,28 +124,16 @@ function HeroIdentity() {
   const [aliasMode, setAliasMode] = useState(false);
 
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
     const interval = window.setInterval(() => setAliasMode((current) => !current), 6000);
     return () => window.clearInterval(interval);
   }, []);
 
+  const identity = aliasMode ? "ALPH4_X3" : "RITHISH ABINAV A C";
   return (
-    <>
-      <h1 className={`hero-title ${aliasMode ? "is-alias" : ""}`} aria-label={aliasMode ? "ALPH4_X3" : "Rithish Abinav A C"}>
-        {aliasMode ? (
-          <span className="hero-title-alias"><ScrambledText text="ALPH4_X3" /></span>
-        ) : (
-          <>
-            <span className="hero-title-line"><ScrambledText text="RITHISH" /></span>
-            <span className="hero-title-line hero-title-line-accent"><ScrambledText text="ABINAV" /> <i><ScrambledText text="A C." /></i></span>
-          </>
-        )}
-      </h1>
-      <div className={`hero-handle ${aliasMode ? "is-suppressed" : ""}`} aria-hidden={aliasMode}>
-        <span>[</span> <b className="brand-alias-type">ALPH4_X3</b> <span>]</span>
-      </div>
-    </>
+    <h1 className={`hero-title${aliasMode ? " is-alias" : ""}`} aria-label={aliasMode ? "ALPH4_X3" : "Rithish Abinav A C"}>
+      <span className="hero-title-line"><ScrambledText text={identity} /></span>
+    </h1>
   );
 }
 
@@ -218,7 +206,7 @@ function App() {
     if (!reduceMotion && hero) {
       const context = gsap.context(() => {
         gsap.fromTo(
-          ".hero-eyebrow, .hero-title-line, .hero-summary, .hero-actions, .hero-proof",
+          ".hero-title-line, .hero-capabilities, .hero-actions, .hero-proof",
           { autoAlpha: 0, y: 26 },
           {
             autoAlpha: 1,
@@ -241,19 +229,45 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const sections = document.querySelectorAll("main section[id]");
-    if (!("IntersectionObserver" in window)) return undefined;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const current = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (current) setActiveSection(current.target.id);
-      },
-      { rootMargin: "-28% 0px -58% 0px", threshold: [0, 0.15, 0.35, 0.6] },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
+    const sections = Array.from(document.querySelectorAll("main section[id]"));
+    if (!sections.length) return undefined;
+
+    let frame = 0;
+    const updateActiveSection = () => {
+      frame = 0;
+      const header = document.querySelector(".topbar");
+      const headerHeight = header ? header.getBoundingClientRect().height : 82;
+      const triggerY = headerHeight + Math.min(160, window.innerHeight * 0.24);
+      const nearBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+
+      if (nearBottom) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      let activeId = sections[0].id;
+      for (const section of sections) {
+        if (section.getBoundingClientRect().top <= triggerY) {
+          activeId = section.id;
+        } else {
+          break;
+        }
+      }
+      setActiveSection(activeId);
+    };
+
+    const scheduleUpdate = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   useEffect(() => {
@@ -300,7 +314,10 @@ function App() {
               key={id}
               className={activeSection === id ? "is-active" : ""}
               href={`#${id}`}
-              onClick={closeMenu}
+              onClick={() => {
+                setActiveSection(id);
+                closeMenu();
+              }}
             >
               {label}
             </a>
@@ -323,15 +340,21 @@ function App() {
           <div className="hero-grid-lines" aria-hidden="true" />
           <div className="hero-shell page-shell">
             <div className="hero-content">
-              <div className="hero-eyebrow mono-label">
-                <span className="eyebrow-rule" />
-                OFFENSIVE SECURITY <span>/</span> AUTONOMOUS SYSTEMS <span>/</span> WEB SECURITY
-              </div>
-              <p className="hero-pretitle">SECURITY ENGINEER & TOOL BUILDER</p>
               <HeroIdentity />
-              <p className="hero-summary">
-                I research how web applications break, build tools that automate the process, and document what I learn. My work sits across offensive security, adaptive vulnerability discovery, and AI-agent security testing.
-              </p>
+              <div className="hero-capabilities" aria-label="Areas of expertise">
+                <span className="hero-capabilities-label">OFFENSIVE TOOL BUILDER &amp; SECURITY RESEARCHER</span>
+                <div className="hero-capability-tags">
+                  <span>OFFENSIVE SECURITY</span>
+                  <span>VAPT &amp; PENETRATION TESTING</span>
+                  <span>WEB &amp; API SECURITY</span>
+                  <span>ATTACK-SURFACE ANALYSIS</span>
+                  <span>AI / LLM SECURITY</span>
+                  <span>SECURITY AUTOMATION</span>
+                </div>
+                <p className="hero-intro">
+                  I research how web applications break, build tools that automate the process, and document what I learn. My work sits across offensive security, adaptive vulnerability discovery, and AI-agent security testing.
+                </p>
+              </div>
               <div className="hero-actions">
                 <a className="button button-primary" href="#projects">
                   EXPLORE THE WORK <ArrowUpRight size={18} />
@@ -344,20 +367,6 @@ function App() {
                 <span><i /> WEB APPLICATION SECURITY</span>
                 <span><i /> SECURITY AUTOMATION</span>
                 <span><i /> AI / LLM SECURITY</span>
-              </div>
-            </div>
-
-            <div className="hero-visual" role="group" aria-label="Portrait and identity">
-              <div className="hero-portrait">
-                <div className="portrait-orbit portrait-orbit-one" aria-hidden="true" />
-                <div className="portrait-orbit portrait-orbit-two" aria-hidden="true" />
-                <div className="portrait-frame-corner portrait-frame-corner-top" aria-hidden="true" />
-                <div className="portrait-frame-corner portrait-frame-corner-bottom" aria-hidden="true" />
-                <div className="portrait-image-wrap">
-                  <img src="/assets/profile.webp" alt="Portrait of Rithish Abinav A C" fetchPriority="high" />
-                </div>
-                <div className="portrait-crosshair crosshair-top" aria-hidden="true" />
-                <div className="portrait-crosshair crosshair-bottom" aria-hidden="true" />
               </div>
             </div>
           </div>
@@ -376,6 +385,12 @@ function App() {
                   <Fingerprint size={28} strokeWidth={1.3} />
                   <span>IDENTITY / CORE PROFILE</span>
                 </div>
+                <div className="about-profile-card" data-reveal>
+                  <span className="hud-inner-outline" aria-hidden="true" />
+                  <div className="about-profile-frame">
+                    <img src="/assets/profile.webp" alt="Portrait of Rithish Abinav A C" loading="lazy" />
+                  </div>
+                </div>
                 <div className="aside-quote">
                   <span className="quote-mark">“</span>
                   <p>Understand the behavior. Validate the weakness. Make the finding useful.</p>
@@ -387,13 +402,10 @@ function App() {
                 <p className="eyebrow">ABOUT / WHO I AM</p>
                 <MrRobotHeading first="Curiosity with an" second="adversarial mindset." />
                 <p className="about-lead">
-                  I'm Rithish Abinav AC — an Offensive Security Engineer, open-source vulnerability-detection agent creator, and autonomous security tool builder focused on web security, adaptive offensive automation, and intelligent vulnerability discovery.
+                  I'm Rithish Abinav A C, an offensive security engineer and tool builder focused on web application security, AI-driven research, and practical vulnerability discovery.
                 </p>
                 <p>
-                  I build dynamically adaptive offensive security tools and contribute to open-source research focused on scalable vulnerability detection, attack-surface analysis, and real-world exploitation methodologies. I hold a B.E. in Cybersecurity from Mahendra Engineering College.
-                </p>
-                <p>
-                  I contributed to Project Hellhound and Hellhound Pentest, working around offensive security engineering and adaptive testing workflows. The Hell-Hound Pentest framework is modular and rule-based: it coordinates application discovery, audit modules, evidence collection, and controlled verification rather than operating as an autonomous AI agent.
+                  I build security research frameworks and contribute to modular assessment workflows. My work combines careful validation, useful evidence, and clear reporting to make security findings actionable.
                 </p>
                 <div className="focus-grid">
                   <div className="focus-card"><ShieldCheck /><strong>WEB APPLICATION<br />SECURITY</strong></div>
@@ -648,6 +660,27 @@ function App() {
           </div>
         </section>
 
+        <section className="skills section-block" id="skills">
+          <div className="page-shell">
+            <SectionLabel>SKILLS & TECHNICAL EXPERTISE</SectionLabel>
+            <div className="section-heading-row" data-reveal>
+              <div>
+                <p className="eyebrow">CAPABILITIES / SECURITY DOMAINS</p>
+                <MrRobotHeading first="Technical Expertise." second="Adversarial Thinking." />
+              </div>
+              <p className="section-intro">
+                A practical skill set built around understanding attack surfaces, identifying security weaknesses, developing security assessment tools, and validating vulnerabilities through structured penetration testing and research.
+              </p>
+            </div>
+
+            <div className="skills-grid">
+              {skillCategories.map((category) => (
+                <SkillCategoryCard key={category.number} category={category} />
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section className="credentials section-block" id="credentials">
           <div className="page-shell">
             <SectionLabel>TECHNICAL PROFILE & EDUCATION</SectionLabel>
@@ -662,15 +695,6 @@ function App() {
             </div>
 
             <div className="technical-layout">
-              <div className="toolkit-panel" data-reveal>
-                <div className="panel-heading"><span>TECHNICAL TOOLKIT</span><Code2 size={19} /></div>
-                {toolGroups.map((group) => (
-                  <div className="tool-group" key={group.label}>
-                    <div><h3>{group.label}</h3><div className="tool-chips">{group.items.map((tool) => <span key={tool}>{tool}</span>)}</div></div>
-                  </div>
-                ))}
-              </div>
-
               <div className="education-panel" data-reveal>
                 <div className="panel-heading"><span>EDUCATION</span><GraduationCap size={20} /></div>
                 <div className="degree-card">
@@ -742,10 +766,13 @@ function App() {
       <footer className="footer">
         <div className="page-shell footer-inner">
           <BrandIdentity footer />
-          <div className="footer-signature" aria-label="Portfolio ownership and copyright">
-            <span className="footer-signature-kicker">OFFENSIVE SECURITY / RESEARCH</span>
-            <strong>RITHISH ABINAV A C</strong>
-            <span className="footer-signature-meta"><b className="brand-alias-type">ALPH4_X3</b><i /> © 2026</span>
+          <div className="footer-center">
+            <nav className="footer-nav" aria-label="Footer navigation">
+              {navigation.map(([id, label]) => (
+                <a key={id} href={`#${id}`}>{label}</a>
+              ))}
+            </nav>
+            <span className="footer-colophon">PORTFOLIO ARCHIVE <i aria-hidden="true" /> © 2026</span>
           </div>
           <a className="back-to-top" href="#home">BACK TO TOP <ArrowUpRight size={15} /></a>
         </div>
