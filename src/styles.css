@@ -224,6 +224,8 @@ button { color: inherit; }
 .project-category span { color: var(--rust); }
 .project-card h3 { margin: 0; color: var(--ink); font-size: clamp(28px, 3vw, 39px); line-height: 1.1; letter-spacing: -.055em; }
 .project-description { max-width: 620px; margin: 16px 0 23px; color: #afa5b8; font-size: 15px; line-height: 1.75; }
+.project-description.project-successor-note { margin-top: -12px; font-size: 13px; line-height: 1.6; }
+.project-successor-note a { color: var(--purple); text-decoration: underline; text-underline-offset: 3px; }
 .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
 .project-tags span { padding: 7px 9px; color: #baafc4; border: 1px solid rgba(209,191,224,.16); font: 10px var(--mono); }
 .project-card-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; padding-top: 17px; border-top: 1px solid var(--line); }
@@ -279,6 +281,29 @@ button { color: inherit; }
 .tool-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .tool-chips span { padding: 9px 12px; color: #b9aec3; border: 1px solid rgba(209,191,224,.16); font-size: 12px; }
 .degree-card { position: relative; padding: 27px 27px 31px; border-bottom: 1px solid var(--line); }
+.degree-primary { min-width: 0; }
+.degree-research-note {
+  min-width: 0;
+  padding: 20px 22px;
+  border-left: 2px solid var(--purple);
+  background: linear-gradient(110deg, rgba(185,82,255,.055), rgba(185,82,255,.012));
+}
+.degree-research-note p {
+  margin: 11px 0 13px;
+  color: #c3b9cb;
+  font-size: 14px;
+  line-height: 1.65;
+}
+.degree-research-note p strong { color: #eee6f4; font-weight: 700; }
+.degree-research-note a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--purple);
+  font: 600 10px/1.4 var(--mono);
+  letter-spacing: .09em;
+}
+.degree-research-note a:hover { color: #ddaaff; }
 .degree-label { color: var(--purple); font-size: 10px; letter-spacing: .12em; }
 .degree-card h3 { margin: 17px 0 7px; font-size: 28px; letter-spacing: -.05em; }
 .degree-card p { margin: 0; color: #a99eb2; font-size: 15px; }
@@ -2927,14 +2952,14 @@ body::before {
 }
 .skill-card-index {
   color: #b79fd0;
-  font: 650 12px/1.3 var(--mono);
+  font: 650 13px/1.3 var(--mono);
   letter-spacing: .14em;
 }
 .skill-card h3 {
   margin: 0;
   color: var(--purple);
   font-family: var(--sans);
-  font-size: clamp(19px, 1.55vw, 23px);
+  font-size: clamp(21px, 1.7vw, 25px);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -.025em;
@@ -2954,7 +2979,7 @@ body::before {
   color: #e6dff0;
   border: 1px solid rgba(209, 191, 224, .18);
   background: rgba(255, 255, 255, .022);
-  font: 500 14px/1.45 var(--sans);
+  font: 500 16px/1.45 var(--sans);
   overflow-wrap: anywhere;
   transition: border-color .2s ease, color .2s ease, background .2s ease;
 }
@@ -2982,7 +3007,7 @@ body::before {
     height: 42px;
   }
   .skill-card h3 {
-    font-size: 19px;
+    font-size: 21px;
   }
   .skill-list {
     gap: 8px;
@@ -2990,7 +3015,7 @@ body::before {
   }
   .skill-chip {
     padding: 8px 11px;
-    font-size: 13.5px;
+    font-size: 14.5px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3001,5 +3026,96 @@ body::before {
   .skill-card:hover {
     transform: none;
   }
+}
+
+/* Compact publication note alongside the degree details. */
+.degree-card {
+  display: grid;
+  grid-template-columns: minmax(250px, .8fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 58px);
+}
+.degree-research-note {
+  padding: 17px 20px;
+}
+.degree-research-note p {
+  color: #e1d8e9;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.degree-research-note .degree-label { color: #d894ff; }
+.degree-research-note a { font-size: 13px; }
+.tools-agents-label { font-size: 15px; }
+@media (max-width: 760px) {
+  .degree-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .degree-research-note {
+    padding: 16px;
+  }
+}
+
+/* Improve legibility of the requested supporting copy, contact links, footer,
+   and hero capability tags without changing the page layout. */
+.project-description.project-successor-note {
+  color: #e2d9e9;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+}
+.contact-content > .eyebrow {
+  color: #e0d2ea;
+  font-size: 15px;
+  font-weight: 700;
+}
+.contact-email {
+  color: #d995ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+.copy-email,
+.social-links a,
+.contact-cv-link {
+  color: #e5dbea;
+  font-size: 14px;
+  font-weight: 700;
+}
+.social-links a svg:first-child { color: #d284ff; }
+.contact-cv-link { color: #d995ff; }
+.brand-footer .brand-name,
+.brand-footer .brand-name-main { color: #f5eff8; font-size: 20px; }
+.footer-nav a { color: #e1d7e8; font-size: 15px; font-weight: 650; }
+.footer-colophon { color: #c9bbd3; font-size: 13px; font-weight: 650; }
+.back-to-top { color: #dc9aff; font-size: 13px; font-weight: 700; }
+.hellhound-engineering-note .engineering-note-index { color: #e0a2ff; font-size: 14px; font-weight: 700; }
+.engineering-note-copy .eyebrow { color: #e0a2ff; font-size: 14px; font-weight: 700; }
+.engineering-note-copy p { color: #e0d7e6; font-size: 19px; font-weight: 550; line-height: 1.68; }
+.engineering-note-signoff { color: #e0d3e8; font-size: 13px; font-weight: 700; }
+.hero-capability-tags span {
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  border-color: rgba(205, 139, 255, .68);
+  text-shadow: 0 0 12px rgba(198, 116, 255, .2);
+}
+.hero-bottom { color: #ded3e6; font-size: 15px; font-weight: 700; }
+.hero-bottom a { color: #e0a2ff; }
+
+@media (max-width: 760px) {
+  .brand-footer .brand-name,
+  .brand-footer .brand-name-main { font-size: 18px; }
+  .footer-nav a { font-size: 14px; }
+  .engineering-note-copy p { font-size: 17px; }
+  .hero-capability-tags span { font-size: 12px; }
+  .hero-bottom { font-size: 12px; }
+}
+@media (max-width: 520px) {
+  .contact-email { font-size: 13px; }
+  .copy-email,
+  .social-links a,
+  .contact-cv-link { font-size: 12px; }
+  .project-description.project-successor-note { font-size: 14px; }
+  .engineering-note-copy p { font-size: 16px; }
 }
 

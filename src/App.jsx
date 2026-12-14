@@ -348,7 +348,7 @@ function App() {
                   <span>VAPT &amp; PENETRATION TESTING</span>
                   <span>WEB &amp; API SECURITY</span>
                   <span>ATTACK-SURFACE ANALYSIS</span>
-                  <span>AI / LLM SECURITY</span>
+                  <span>PENTEST AGENT</span>
                   <span>SECURITY AUTOMATION</span>
                 </div>
                 <p className="hero-intro">
@@ -363,15 +363,10 @@ function App() {
                   START A CONVERSATION <ArrowUpRight size={18} />
                 </a>
               </div>
-              <div className="hero-proof">
-                <span><i /> WEB APPLICATION SECURITY</span>
-                <span><i /> SECURITY AUTOMATION</span>
-                <span><i /> AI / LLM SECURITY</span>
-              </div>
             </div>
           </div>
           <div className="hero-bottom page-shell">
-            <span>INDEPENDENT RESEARCH / OPEN-SOURCE ENGINEERING</span>
+            <span>INDEPENDENT RESEARCHER &amp; OPEN-SOURCE ENGINEER</span>
             <a href="#about">SCROLL TO EXPLORE <ArrowDownRight size={16} /></a>
           </div>
         </section>
@@ -383,7 +378,7 @@ function App() {
               <div className="about-aside" data-reveal>
                 <div className="aside-stamp">
                   <Fingerprint size={28} strokeWidth={1.3} />
-                  <span>IDENTITY / CORE PROFILE</span>
+                  <span>IDENTITY &amp; CORE PROFILE</span>
                 </div>
                 <div className="about-profile-card" data-reveal>
                   <span className="hud-inner-outline" aria-hidden="true" />
@@ -399,7 +394,7 @@ function App() {
               </div>
 
               <div className="about-copy" data-reveal>
-                <p className="eyebrow">ABOUT / WHO I AM</p>
+                <p className="eyebrow">WHO AM I</p>
                 <MrRobotHeading first="Curiosity with an" second="adversarial mindset." />
                 <p className="about-lead">
                   I'm Rithish Abinav A C, an offensive security engineer and tool builder focused on web application security, AI-driven research, and practical vulnerability discovery.
@@ -409,7 +404,7 @@ function App() {
                 </p>
                 <div className="focus-grid">
                   <div className="focus-card"><ShieldCheck /><strong>WEB APPLICATION<br />SECURITY</strong></div>
-                  <div className="focus-card"><Cpu /><strong>AI / LLM<br />SECURITY TESTING</strong></div>
+                  <div className="focus-card"><Cpu /><strong>AI SECURITY AGENTS<br />TESTING</strong></div>
                   <div className="focus-card"><ScanSearch /><strong>AUTONOMOUS<br />ASSESSMENT</strong></div>
                 </div>
               </div>
@@ -432,12 +427,8 @@ function App() {
             <SectionLabel>FIELD EXPERIENCE</SectionLabel>
             <div className="section-heading-row" data-reveal>
               <div>
-                <p className="eyebrow">PROFESSIONAL DEVELOPMENT</p>
                 <MrRobotHeading first="Where I've" second="put in the work." />
               </div>
-              <p className="section-intro">
-                Internships, platform engineering, and practical exposure across offensive security, digital forensics, hardware security, and cybercrime investigation.
-              </p>
             </div>
 
             <div className="experience-list">
@@ -457,8 +448,10 @@ function App() {
                           <a
                             className="experience-credential-link"
                             href={experience.credentialTarget}
-                            aria-label="Navigate to credentials and training"
-                            title="View credentials and training"
+                            target={experience.credentialTarget.startsWith("http") ? "_blank" : undefined}
+                            rel={experience.credentialTarget.startsWith("http") ? "noopener noreferrer" : undefined}
+                            aria-label={experience.credentialTarget.startsWith("http") ? "Open VAPT Engineer Apprentice certificate" : "Navigate to credentials and training"}
+                            title={experience.credentialTarget.startsWith("http") ? "View apprenticeship certificate" : "View credentials and training"}
                           >
                             <ArrowUpRight size={17} />
                           </a>
@@ -500,7 +493,7 @@ function App() {
             <SectionLabel>SELECTED BUILDS & RESEARCH</SectionLabel>
             <div className="section-heading-row" data-reveal>
               <div>
-                <p className="eyebrow">TOOLS / AGENTS / ENVIRONMENTS</p>
+                <p className="eyebrow tools-agents-label">TOOLS &amp; AGENTS</p>
                 <MrRobotHeading first="Built to" second="investigate." />
               </div>
               <p className="section-intro">
@@ -536,9 +529,20 @@ function App() {
                       <span className={`project-status ${project.status === "IN DEVELOPMENT" ? "status-progress" : project.status === "ARCHIVED" ? "status-archived" : ""}`}><i />{project.status}</span>
                     </div>
                     <div className="project-icon"><Icon size={27} strokeWidth={1.35} /></div>
-                    <p className="project-category">{project.category.toUpperCase()} <span>—</span> {project.title}</p>
+                    <p className="project-category">
+                      {!project.hideCategory && <>{project.category.toUpperCase()} <span>—</span> </>}
+                      {project.title}
+                    </p>
                     <h3>{project.name}</h3>
-                    <p className="project-description">{project.description}</p>
+                    <p className="project-description">
+                      {project.description}
+                      {project.name === "HELLHOUND PENTEST" && <> <strong>Not an autonomous AI agent.</strong></>}
+                    </p>
+                    {project.successorNote && (
+                      <p className="project-description project-successor-note">
+                        Hellhound was succeeded by <a href={project.successorUrl} target="_blank" rel="noopener noreferrer">{project.successorName}</a>, its next-generation evolution. {project.successorNote}
+                      </p>
+                    )}
                     <div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
                     <div className="project-card-footer">
                       <button
@@ -601,7 +605,7 @@ function App() {
                     />
                   </a>
                   <a className="hellhound-wordmark-tile" href="https://projecthellhound.github.io/" target="_blank" rel="noopener noreferrer">
-                    <span className="hellhound-wordmark-overline">INDEPENDENT / OPEN-SOURCE COMMUNITY</span>
+                    <span className="hellhound-wordmark-overline">INDEPENDENT OPEN-SOURCE COMMUNITY</span>
                     <strong className="hellhound-wordmark-title">
                       <span>PROJECT</span>
                       <span className="hellhound-wordmark-name">HELLHOUND</span>
@@ -614,7 +618,7 @@ function App() {
                 <MrRobotHeading first="One ecosystem." second="Specialized tools." />
               </div>
               <div className="hellhound-heading-aside">
-                <div className="hellhound-aside-kicker"><span className="availability-dot" /> ORGANIZATION / PROJECT PROFILE</div>
+                <div className="hellhound-aside-kicker"><span className="availability-dot" /> ORGANIZATION INFO</div>
                 <p>
                   Project Hellhound began as an independent GitHub organization built to create useful tools around real research and practical ideas. It has grown into an open-source home for focused security projects, reconnaissance systems, automation, developer utilities, applications, and hands-on training environments.
                 </p>
@@ -628,7 +632,7 @@ function App() {
                 </div>
                 <div className="cofounder-card hellhound-cofounder">
                   <span className="cofounder-avatar">RA</span>
-                  <div><strong>Rithish Abinav AC</strong><span>CO-FOUNDER / @ABINAV3AC</span></div>
+                  <div><strong>Rithish Abinav AC</strong><span>CO-FOUNDER</span></div>
                   <a className="cofounder-github-link" href="https://github.com/Abinav3ac" target="_blank" rel="noopener noreferrer" aria-label="Rithish Abinav AC GitHub profile"><Github size={18} /><span>GITHUB PROFILE</span><ExternalLink size={13} /></a>
                 </div>
               </div>
@@ -662,10 +666,9 @@ function App() {
 
         <section className="skills section-block" id="skills">
           <div className="page-shell">
-            <SectionLabel>SKILLS & TECHNICAL EXPERTISE</SectionLabel>
+            <SectionLabel>CAPABILITY &amp; SKILLSETS</SectionLabel>
             <div className="section-heading-row" data-reveal>
               <div>
-                <p className="eyebrow">CAPABILITIES / SECURITY DOMAINS</p>
                 <MrRobotHeading first="Technical Expertise." second="Adversarial Thinking." />
               </div>
               <p className="section-intro">
@@ -683,10 +686,9 @@ function App() {
 
         <section className="credentials section-block" id="credentials">
           <div className="page-shell">
-            <SectionLabel>TECHNICAL PROFILE & EDUCATION</SectionLabel>
+            <SectionLabel>TECHNICAL PROFILE &amp; EDUCATION</SectionLabel>
             <div className="section-heading-row" data-reveal>
               <div>
-                <p className="eyebrow">TOOLS / KNOWLEDGE / FORMATION</p>
                 <MrRobotHeading first="Built on practice." second="Driven by research." />
               </div>
               <p className="section-intro">
@@ -698,14 +700,23 @@ function App() {
               <div className="education-panel" data-reveal>
                 <div className="panel-heading"><span>EDUCATION</span><GraduationCap size={20} /></div>
                 <div className="degree-card">
-                  <span className="degree-label">UNDERGRADUATE / 2026</span>
-                  <h3>B.E. Cybersecurity</h3>
-                  <p>Mahendra Engineering College (MEC), Salem</p>
-                  <div className="degree-score"><strong>7.50</strong><span>CGPA</span></div>
+                  <div className="degree-primary">
+                    <span className="degree-label">UNDERGRADUATE - 2026</span>
+                    <h3>B.E. Cybersecurity</h3>
+                    <p>Mahendra Engineering College (MEC), Salem</p>
+                    <div className="degree-score"><strong>7.50</strong><span>CGPA</span></div>
+                  </div>
+                  <div className="degree-research-note">
+                    <span className="degree-label">RESEARCH / IEEE ICCMC 2026</span>
+                    <p>Developed <strong>Hellhound v12.5 (Apex-King)</strong>, a correlation-driven deterministic framework for web-application offensive security and attack-chain analysis. Inspired by IEEE research, it integrates structured vulnerability correlation, deterministic assessment workflows, and attack-chain intelligence.</p>
+                    <a href="https://ieeexplore.ieee.org/document/11625138" target="_blank" rel="noopener noreferrer">
+                      VIEW PUBLISHED PAPER <ArrowUpRight size={15} aria-hidden="true" />
+                    </a>
+                  </div>
                 </div>
                 <div className="school-record">
-                  <div><span>HIGHER SECONDARY / HSLC</span><strong>Vidyaa Vikas Matric Hr. Sec. School, Morpalayam</strong><small>Biology · 68%</small></div>
-                  <div><span>SECONDARY / SSLC</span><strong>Vidyaa Vikas Matric Hr. Sec. School, Morpalayam</strong><small>58%</small></div>
+                  <div><span>HIGHER SECONDARY - HSLC</span><strong>Vidyaa Vikas Matric Hr. Sec. School, Morpalayam</strong><small>Biology · 68%</small></div>
+                  <div><span>SECONDARY - SSLC</span><strong>Vidyaa Vikas Matric Hr. Sec. School, Morpalayam</strong><small>58%</small></div>
                 </div>
               </div>
             </div>
@@ -736,7 +747,7 @@ function App() {
           <div className="page-shell">
             <SectionLabel>ESTABLISH A CONNECTION</SectionLabel>
             <div className="contact-content" data-reveal>
-              <p className="eyebrow">PROFESSIONAL OPPORTUNITIES / COLLABORATION / RESEARCH</p>
+              <p className="eyebrow">PROFESSIONAL OPPORTUNITIES &amp; COLLABORATION</p>
               <MrRobotHeading first="Have something" second="worth investigating?" />
               <p className="contact-description">For security-focused discussions, professional opportunities, and open-source collaboration, start a conversation.</p>
               <div className="contact-actions">

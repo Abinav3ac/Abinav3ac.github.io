@@ -16,7 +16,7 @@ export const experiences = [
     role: "VAPT Engineer Apprentice",
     date: "JUN 2026 — OCT 2026",
     location: "Apprenticeship",
-    credentialTarget: "#certifications",
+    credentialTarget: "https://drive.google.com/file/d/1QZNX-uTclFcHOWB4zizC-LjRNguW07Af/view?usp=drive_link",
     summary:
       "Worked within the Cyber Security Department, participating in practical assignments and day-to-day activities associated with Vulnerability Assessment and Penetration Testing.",
     detail:
@@ -105,7 +105,7 @@ export const experiences = [
 export const projects = [
   {
       name: "AGENT389",
-      title: "LDAP Injection Agent",
+      title: "LDAP SEMI-AUTONOMOUS AGENT",
       category: "Agents",
       status: "ACTIVE",
       description:
@@ -115,32 +115,33 @@ export const projects = [
       icon: Fingerprint,
     },
   {
-      name: "GATEFORGE",
-      title: "SSRF Reconnaissance & Validation Agent",
+      name: "SENTINEL",
+      title: "SSRF SEMI-AUTONOMOUS AGENT",
       category: "Agents",
       status: "ACTIVE",
       description:
         "An autonomous SSRF reconnaissance and validation framework focused on unsafe server-side request handling, internal network exposure, cloud metadata access, and blind outbound interactions through adaptive payload analysis and proof-based verification.",
       tags: ["SSRF", "Internal exposure", "Validation"],
-      url: "https://github.com/projecthellhound/GateForge",
+      url: "https://github.com/projecthellhound/Sentinel",
       icon: Network,
     },
   {
       name: "CROSSFORGE",
-      title: "SSRF Detection & Verification Agent",
+      title: "CSRF SEMI-AUTONOMOUS AGENT",
       category: "Agents",
-      status: "IN DEVELOPMENT",
+      status: "ACTIVE",
       description:
-        "An advanced SSRF detection, exploitation, and verification agent. Its multi-phase pipeline triages candidate parameters, performs differential probes, correlates out-of-band signals, and generates evidence-backed findings with reproducible proof-of-concept output.",
-      tags: ["SSRF", "Differential probes", "OOB verification"],
+        "An advanced CSRF detection and verification agent. Its multi-phase pipeline identifies state-changing endpoints, analyzes request and token behavior, tests origin and referer validation, and generates evidence-backed findings with reproducible proof-of-concept output.",
+      tags: ["CSRF", "Request validation", "Proof of concept"],
       url: "https://github.com/projecthellhound/CrossForge",
       icon: ShieldCheck,
     },
   {
       name: "HELLCORP",
-      title: "HellCorp Global Enterprise · Vulnerability Lab",
+      title: "Vulnerability Lab",
+      hideCategory: true,
       category: "Tools & Labs",
-      status: "ACTIVE",
+      status: "UPGRADING",
       description:
         "A realistic enterprise attack-simulation platform for practicing advanced web exploitation, business-logic abuse, infrastructure pivoting, and multi-stage vulnerability chaining in modern corporate environments.",
       tags: ["Enterprise simulation", "Web security", "Attack paths"],
@@ -150,6 +151,7 @@ export const projects = [
   {
       name: "SPECTRE",
       title: "DNS Tunneling Detection Tool",
+      hideCategory: true,
       category: "Tools & Labs",
       status: "ACTIVE",
       description:
@@ -161,6 +163,7 @@ export const projects = [
   {
       name: "CONSTANT",
       title: "Personalized Routine Tracker",
+      hideCategory: true,
       category: "Applications",
       status: "ACTIVE",
       description:
@@ -171,11 +174,16 @@ export const projects = [
     },
   {
       name: "HELLHOUND PENTEST",
-      title: "Rule-Based Web Application Pentest Framework",
+      title: "Rule-Based Pentesting Framework",
+      hideCategory: true,
       category: "Tools & Labs",
       status: "ARCHIVED",
       description:
-        "A modular web application penetration-testing framework that coordinates application discovery, security-audit modules, evidence collection, and controlled verification through a unified assessment workflow. Its core logic is rule-driven—not an autonomous AI agent.",
+        "A modular, rule-driven web application penetration-testing framework coordinating application discovery, security auditing, evidence collection, and controlled verification through a unified assessment workflow.",
+      successorNote:
+        "For rule-based security assessment, Hellhound remains available for exploration and reference.",
+      successorName: "Bounty Hunter (Beast)",
+      successorUrl: "https://github.com/projecthellhound/bounty-hunter",
       details:
         "An earlier rule-based, semi-autonomous framework built around configured targets and mission context. It coordinated application discovery, selected audit modules, evidence collection, and controlled verification. Its module set covered attack-surface auditing, transport security checks, WAF profiling, fuzzing, and technology identification. This architecture was later superseded by the focused tools in the current ecosystem.",
       tags: ["Web assessment", "Rule engine", "Evidence"],
