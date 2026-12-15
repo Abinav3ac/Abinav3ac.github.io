@@ -25,6 +25,7 @@ import { certifications, experiences, navigation, projectFilters, projects, skil
 import SectionLabel from "./components/SectionLabel.jsx";
 import ExternalLinkIcon from "./components/ExternalLinkIcon.jsx";
 import SkillCategoryCard from "./components/SkillCategoryCard.jsx";
+import BootSequence from "./components/BootSequence.jsx";
 
 
 function BrandMark() {
@@ -292,6 +293,7 @@ function App() {
 
   return (
     <div className="site-shell">
+      <BootSequence />
       <a className="skip-link" href="#main-content">Skip to content</a>
 
       <header className="topbar">
