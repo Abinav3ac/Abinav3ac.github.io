@@ -49,97 +49,76 @@ I also contributed to **Project Hellhound / Hellhound Pentest**, a multi-agent w
 
 ---
 
-## `PROJECTS` — Security Tools & Research
-
-### Standalone Tools & Agents
-
-- **Agent389 — LDAP Agent** `ACTIVE`
-  Tests applications for LDAP injection vulnerabilities through automated payload testing and verification.
-
-- **GateForge — SSRF Agent** `ACTIVE`
-  Detects SSRF vulnerabilities, internal network exposure, and cloud metadata risks.
-
-- **CrossForge — CSRF Agent** `IN DEVELOPMENT`
-  Tests CSRF vulnerabilities through token validation and cross-origin request analysis.
-  
-- **Spectre — DNS Tunneling Detection** `ACTIVE`
-  Detects suspicious DNS traffic using entropy analysis and anomaly detection.
-
-- **HellCorp — VulnLab** `ACTIVE`
-  An enterprise-style vulnerable lab for practising web exploitation and attack-chain scenarios.
-
-
-
----
-### Project Hellhound — Contributions
-
-Contributed to the Hellhound security-tool ecosystem and its related development work.
-
-| Tool / Module | Status |
-|---|---|
-| Tech-Profile | Active |
-| Fuzz-Hunter | Active |
-| WAF Buster | Active |
-| Transport-Auditor | Active |
-| Surface-Auditor | Active |
-
----
-
-## `TECHNICAL FOCUS` — Technical Areas
+<br/>
 
 <div align="center">
 
-**OFFENSIVE SECURITY & WEB APPLICATION TESTING**
-
-<img src="https://img.shields.io/badge/Web_Application_Security-172554?style=flat-square&logo=owasp&logoColor=00D9FF" alt="Web Application Security"/>
-<img src="https://img.shields.io/badge/SQL_Injection-312E81?style=flat-square&logoColor=A78BFA" alt="SQL Injection"/>
-<img src="https://img.shields.io/badge/Authentication_Testing-172554?style=flat-square&logoColor=00D9FF" alt="Authentication Testing"/>
-<img src="https://img.shields.io/badge/CSRF-312E81?style=flat-square&logoColor=A78BFA" alt="CSRF"/>
-<img src="https://img.shields.io/badge/SSRF-172554?style=flat-square&logoColor=00D9FF" alt="SSRF"/>
-<img src="https://img.shields.io/badge/LDAP_Injection-312E81?style=flat-square&logoColor=A78BFA" alt="LDAP Injection"/>
-<img src="https://img.shields.io/badge/API_Security-172554?style=flat-square&logoColor=00D9FF" alt="API Security"/>
-
-**AUTOMATION & DEVELOPMENT**
-
-<img src="https://img.shields.io/badge/Python-1E40AF?style=flat-square&logo=python&logoColor=white" alt="Python"/>
-<img src="https://img.shields.io/badge/Autonomous_Security_Agents-312E81?style=flat-square&logoColor=A78BFA" alt="Autonomous Security Agents"/>
-<img src="https://img.shields.io/badge/Multi--Agent_Orchestration-172554?style=flat-square&logoColor=00D9FF" alt="Multi-agent orchestration"/>
-<img src="https://img.shields.io/badge/Vulnerability_Detection-312E81?style=flat-square&logoColor=A78BFA" alt="Vulnerability Detection"/>
-
-**SECURITY TOOLS**
-
-<img src="https://img.shields.io/badge/Burp_Suite-7C3AED?style=flat-square&logo=burpsuite&logoColor=white" alt="Burp Suite"/>
-<img src="https://img.shields.io/badge/Nmap-1D4ED8?style=flat-square&logo=nmap&logoColor=white" alt="Nmap"/>
-<img src="https://img.shields.io/badge/Wireshark-172554?style=flat-square&logo=wireshark&logoColor=00D9FF" alt="Wireshark"/>
-<img src="https://img.shields.io/badge/Metasploit-312E81?style=flat-square&logo=metasploit&logoColor=A78BFA" alt="Metasploit"/>
-<img src="https://img.shields.io/badge/PortSwigger_Academy-7C3AED?style=flat-square" alt="PortSwigger Academy"/>
-
-**AI, HARDWARE & WIRELESS SECURITY**
-
-<img src="https://img.shields.io/badge/AI_/_LLM_Pentesting-312E81?style=flat-square&logoColor=A78BFA" alt="AI and LLM pentesting"/>
-<img src="https://img.shields.io/badge/ESP32-1D4ED8?style=flat-square&logo=espressif&logoColor=white" alt="ESP32"/>
-<img src="https://img.shields.io/badge/LoRa_Wireless-172554?style=flat-square&logoColor=00D9FF" alt="LoRa Wireless"/>
-<img src="https://img.shields.io/badge/IoT_Security-312E81?style=flat-square&logoColor=A78BFA" alt="IoT Security"/>
-<img src="https://img.shields.io/badge/Digital_Forensics-172554?style=flat-square&logoColor=00D9FF" alt="Digital Forensics"/>
+<img src="https://img.shields.io/badge/COFOUNDER-PROJECT%20HELLHOUND-312E81?style=for-the-badge&logo=github&logoColor=00D9FF"/>
 
 </div>
 
+<table align="center" width="100%">
+<tr>
+<td width="100%" align="center">
+
+### `PROJECT HELLHOUND`
+
+I am also a **Co-Founder of [Project Hellhound](https://projecthellhound.github.io/)**, an open-source cybersecurity community dedicated to researching, engineering, and developing intelligent security technologies.
+
+The community focuses on building **multi-agent web vulnerability detection systems, AI-powered OSINT solutions, bug bounty automation tools, centralized AI-driven security platforms, and advanced offensive security utilities**.
+
+Our vision is to bring together security researchers and developers to build innovative, adaptable, and scalable open-source tools that advance vulnerability discovery, security automation, and cybersecurity research.
+
+<a href="https://github.com/projecthellhound">
+<img src="https://img.shields.io/badge/EXPLORE%20PROJECT%20HELLHOUND-171717?style=for-the-badge&logo=github&logoColor=00D9FF"/>
+</a>
+
+<div align="center">
+
+<img src="https://img.shields.io/badge/Multi--Agent_Web_Vulnerability_Detection-172554?style=flat-square"/>
+<img src="https://img.shields.io/badge/AI--Powered_OSINT-312E81?style=flat-square"/>
+<img src="https://img.shields.io/badge/Bug_Bounty_Automation-172554?style=flat-square"/>
+<img src="https://img.shields.io/badge/Centralized_AI_Security_Tools-312E81?style=flat-square"/>
+<img src="https://img.shields.io/badge/Offensive_Security_Research-172554?style=flat-square"/>
+<img src="https://img.shields.io/badge/Intelligent_Security_Automation-312E81?style=flat-square"/>
+
+</div>
+
+</td>
+</tr>
+</table>
+
+<br/>
+
+
 ---
 
-## `CONNECT` — Let's Connect
+## `CONNECT` — Let's Be Connected
 
-I'm interested in offensive security research, vulnerability discovery, security-tool engineering and collaboration on responsible security projects.
+I'm interested in offensive security research, vulnerability discovery, autonomous security tool engineering, open-source development, and collaboration on responsible security projects.
 
-- **Email:** [rithish81abinav@gmail.com](mailto:rithish81abinav@gmail.com)
-- **GitHub:** [github.com/Abinav3ac](https://github.com/Abinav3ac)
-- **LinkedIn:** [linkedin.com/in/rithish06abinav](https://www.linkedin.com/in/rithish06abinav/)
-- **TryHackMe:** [tryhackme.com/p/Alph4rc](https://tryhackme.com/p/Alph4rc)
+<div align="center">
 
----
+<a href="mailto:rithish81abinav@gmail.com">
+<img src="https://img.shields.io/badge/EMAIL-Contact_Me-4C1D95?style=for-the-badge&logo=gmail&logoColor=FFFFFF" alt="Email"/>
+</a>
 
- </div>
+<a href="https://github.com/Abinav3ac">
+<img src="https://img.shields.io/badge/GITHUB-Abinav3ac-111827?style=for-the-badge&logo=github&logoColor=00D9FF" alt="GitHub"/>
+</a>
 
-### `Research the attack surface. Engineer the detection. Validate the evidence.`
+<a href="https://www.linkedin.com/in/rithish06abinav/">
+<img src="https://img.shields.io/badge/LINKEDIN-Rithish_Abinav-172554?style=for-the-badge&logo=linkedin&logoColor=60A5FA" alt="LinkedIn"/>
+</a>
+
+<a href="https://tryhackme.com/p/ALPH4X3">
+<img src="https://img.shields.io/badge/TRYHACKME-ALPH4X3-312E81?style=for-the-badge&logo=tryhackme&logoColor=A78BFA" alt="TryHackMe"/>
+</a>
+
+</div>
+<div align="center">
+
+### `THINK LIKE AN ATTACKER AND SECURE LIKE A DEFENDER`
 
 <img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:7C3AED,50:172554,100:050816&height=110&section=footer" alt="Blue and Purple Hacker Footer"/>
 
