@@ -25,7 +25,7 @@ import { certifications, experiences, navigation, projectFilters, projects, skil
 import SectionLabel from "./components/SectionLabel.jsx";
 import ExternalLinkIcon from "./components/ExternalLinkIcon.jsx";
 import SkillCategoryCard from "./components/SkillCategoryCard.jsx";
-import BootSequence from "./components/BootSequence.jsx";
+import ScrollVideoBackground from "./components/ScrollVideoBackground.jsx";
 
 
 function BrandMark() {
@@ -146,7 +146,6 @@ function App() {
   const [expandedExperience, setExpandedExperience] = useState(null);
   const [copied, setCopied] = useState(false);
   const heroRef = useRef(null);
-  const heroVideoRef = useRef(null);
 
   const visibleProjects = useMemo(
     () =>
@@ -157,46 +156,26 @@ function App() {
   );
 
   useEffect(() => {
-    const video = heroVideoRef.current;
-    if (!video) return undefined;
-
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reduceMotion.matches) {
-      video.pause();
-      return undefined;
+    const shell = document.querySelector(".site-shell");
+    const items = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (!shell || !items.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    shell.classList.add("scroll-reveal-enabled");
+    if (!("IntersectionObserver" in window)) {
+      items.forEach((item) => item.classList.add("is-visible"));
+      return () => shell.classList.remove("scroll-reveal-enabled");
     }
-
-    const playWhenVisible = (entries) => {
+    const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (entry.isIntersecting && !document.hidden) {
-          video.play().catch(() => {});
-        } else {
-          video.pause();
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
         }
       });
-    };
-
-    if (!("IntersectionObserver" in window)) {
-      video.play().catch(() => {});
-      return () => video.pause();
-    }
-
-    const observer = new IntersectionObserver(playWhenVisible, { threshold: 0.12 });
-    observer.observe(video);
-    const onVisibilityChange = () => {
-      if (document.hidden) {
-        video.pause();
-      } else {
-        const bounds = video.getBoundingClientRect();
-        if (bounds.bottom > 0 && bounds.top < window.innerHeight) video.play().catch(() => {});
-      }
-    };
-    document.addEventListener("visibilitychange", onVisibilityChange);
-
+    }, { threshold: 0.12, rootMargin: "0px 0px -5% 0px" });
+    items.forEach((item) => observer.observe(item));
     return () => {
       observer.disconnect();
-      document.removeEventListener("visibilitychange", onVisibilityChange);
-      video.pause();
+      shell.classList.remove("scroll-reveal-enabled");
     };
   }, []);
 
@@ -293,8 +272,8 @@ function App() {
 
   return (
     <div className="site-shell">
-      <BootSequence />
       <a className="skip-link" href="#main-content">Skip to content</a>
+      <ScrollVideoBackground />
 
       <header className="topbar">
         <BrandIdentity onClick={closeMenu} />
@@ -335,10 +314,6 @@ function App() {
 
       <main id="main-content">
         <section className="hero" id="home" ref={heroRef}>
-          <video ref={heroVideoRef} className="hero-video" muted loop playsInline autoPlay preload="metadata" poster="/assets/hero-background-poster.webp" aria-hidden="true">
-            <source src="/assets/hero-background.mp4" type="video/mp4" />
-          </video>
-          <div className="hero-video-shade" />
           <div className="hero-grid-lines" aria-hidden="true" />
           <div className="hero-shell page-shell">
             <div className="hero-content">

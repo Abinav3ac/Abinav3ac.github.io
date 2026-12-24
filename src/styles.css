@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Roboto:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Roboto:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: dark;
@@ -1441,6 +1441,142 @@ body { font-size: 18px; }
   .hellhound-wordmark-bottom { display: none; }
   .footer-signature { min-width: 0; width: 100%; }
 }
+
+/* Scroll-scrubbed portfolio backdrop. The clip spans the viewport while the
+   progress mapping makes its final frame land at the end of the document. */
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.page-scroll-video {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #0B0E14;
+}
+.page-scroll-video video,
+.page-scroll-video-shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.page-scroll-video video {
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(.72) brightness(.48) contrast(1.06);
+}
+.page-scroll-video-shade {
+  background: linear-gradient(180deg, rgba(11,14,20,.4), rgba(11,14,20,.58) 50%, rgba(11,14,20,.72));
+}
+.topbar { z-index: 90; background: rgba(11,14,20,.9); }
+#main-content,
+.footer { position: relative; z-index: 1; }
+.hero { background: transparent !important; }
+.hero-grid-lines { opacity: .18; }
+.about,
+.experience,
+.projects,
+.hellhound,
+.skills,
+.credentials,
+.contact,
+.footer {
+  background: rgba(11,14,20,.56) !important;
+}
+.project-card,
+.skill-card,
+.education-panel,
+.toolkit-panel,
+.certification-panel,
+.arsenal-panel {
+  background: rgba(15,21,31,.84);
+  backdrop-filter: blur(3px);
+}
+
+/* Let more of the scroll-scrubbed footage show through and reveal portfolio
+   content gently as each section enters view. */
+.page-scroll-video video { filter: saturate(.88) brightness(.72) contrast(1.04); }
+.page-scroll-video-shade {
+  background: linear-gradient(180deg, rgba(11,14,20,.22), rgba(11,14,20,.34) 52%, rgba(11,14,20,.48));
+}
+.about,
+.experience,
+.projects,
+.hellhound,
+.skills,
+.credentials,
+.contact,
+.footer { background: rgba(11,14,20,.3) !important; }
+.project-card,
+.skill-card,
+.education-panel,
+.toolkit-panel,
+.certification-panel,
+.arsenal-panel {
+  background: rgba(15,21,31,.56);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+html { scroll-behavior: smooth; }
+.scroll-reveal-enabled [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .65s ease, transform .72s cubic-bezier(.2,.65,.25,1);
+}
+.scroll-reveal-enabled [data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scroll-reveal-enabled [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Slightly larger, brighter reading sizes across the portfolio. */
+#main-content { color: #E2E8F0; }
+#main-content p:not(.eyebrow) { color: #C6D0DC; }
+.hero-summary,
+.hero-intro,
+.about-copy > p:not(.eyebrow),
+.experience-summary,
+.experience-details > p,
+.experience-highlights li,
+.section-intro,
+.project-description,
+.project-detail-panel p,
+.hellhound-intro > p:not(.eyebrow),
+.hellhound-heading-aside > p,
+.engineering-note-copy p,
+.contact-description {
+  color: #C6D0DC;
+  font-size: 1.04em;
+}
+.hero-capability-tags span,
+.project-tags span,
+.skill-chip,
+.tool-chips span,
+.school-record small,
+.certification-item strong { color: #D3DCE6; }
+.section-label,
+.eyebrow,
+.project-category,
+.project-status,
+.experience-date,
+.school-record span,
+.panel-heading,
+.footer-colophon,
+.footer-nav a,
+.back-to-top { color: #B4C0CE; font-size: 1.06em; }
+.experience-company,
+.tool-group-index,
+.degree-label,
+.project-number,
+.project-count { color: #AAB8C8; font-size: 1.06em; }
+.contact-email,
+.copy-email,
+.social-links a,
+.contact-cv-link { color: #E2E8F0; font-size: 1.05em; }
 
 .brand-name .brand-name-main { color: var(--ink); }
 .brand-name .brand-name-divider { color: #766784; }
