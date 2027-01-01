@@ -495,13 +495,13 @@ function App() {
               <span className="project-count mono-label">PROJECT PORTFOLIO</span>
             </div>
 
-            <div className="project-grid">
+            <div className="project-grid" data-reveal>
               {visibleProjects.map((project) => {
                 const Icon = project.icon;
                 const isOpen = expandedProjects.has(project.name);
                 const projectId = project.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
                 return (
-                  <article className={`project-card ${isOpen ? "is-expanded" : ""}`} key={project.name} data-project-name={project.name} data-reveal>
+                  <article className={`project-card ${isOpen ? "is-expanded" : ""}`} key={project.name} data-project-name={project.name}>
                     <div className="project-card-top">
                       <span className={`project-status ${project.status === "IN DEVELOPMENT" ? "status-progress" : project.status === "ARCHIVED" ? "status-archived" : ""}`}><i />{project.status}</span>
                     </div>
